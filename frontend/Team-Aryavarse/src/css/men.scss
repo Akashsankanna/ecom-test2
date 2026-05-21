@@ -1,0 +1,210 @@
+.men-page {
+  * { box-sizing: border-box; }
+
+  /* ================= MAIN CONTAINER ================= */
+  .main-container {
+    display: flex;
+    gap: 30px;
+    padding: 20px 40px 50px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  
+  /* ================= PRODUCTS ================= */
+  .products {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    font-size: 14px;
+    color: #667085;
+    font-weight: 600;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 4-column grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+    width: 100%;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 1280px) {
+    .grid 
+    { 
+      grid-template-columns: repeat(4, 1fr); 
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .grid 
+    { 
+      grid-template-columns: repeat(3, 1fr); 
+    }
+    .main-container 
+    { 
+      padding: 20px 20px 40px; 
+    }
+  }
+
+  @media (max-width: 768px) {
+    .main-container {
+      flex-direction: column;
+      padding: 16px 0 80px; /* FIX: 0 left-right, products la padding dila */
+      gap: 0;
+    }
+    .filters 
+    { 
+      width: 100%; 
+    }
+    .grid 
+    { 
+      grid-template-columns: repeat(2, 1fr); 
+    }
+  }
+
+  /* FIX: 768px madhe padding re-set nako — 768px cha override honar nahi */
+  @media (max-width: 768px) {
+    .filters 
+    { 
+      width: 100%; 
+      padding: 16px; 
+    }
+    .top-bar 
+    { 
+      flex-direction: column;
+      align-items: flex-start; 
+    }
+  }
+
+  @media (max-width: 576px) {
+    .grid 
+    { 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 12px; 
+    }
+    .top-bar 
+    { 
+      flex-direction: column; 
+      align-items: flex-start; 
+      gap: 6px; 
+    }
+    .main-container 
+    { 
+      padding: 12px 0 80px; 
+    }
+    .filters 
+    { 
+      width: 100%; 
+      padding: 14px; 
+      border-radius: 12px; 
+    }
+  }
+
+  @media (max-width: 420px) {
+    .grid 
+    { 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 10px; 
+    }
+    .main-container 
+    { 
+      padding: 10px 0 80px; 
+    }
+  }
+}
+
+/* ================= GLOBAL FIXES ================= */
+/* FIX: Quasar q-page default padding kill */
+.q-page,
+.q-layout__section--main {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 ;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.men-page .main-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/*equal padding both side */
+@media (max-width: 768px) {
+  .men-page .main-container {
+    padding-left: 0 ;
+    padding-right: 0 ;
+    width: 100% ;
+    margin: 0 ;
+  }
+
+  .men-page .products {
+    padding-left: 12px ;   /* FIX: equal left — knya sarkha */
+    padding-right: 12px ;  /* FIX: equal right — knya sarkha */
+    width: 100%;
+    box-sizing: border-box ;
+  }
+}
+
+.men-page .products 
+{ 
+  overflow: visible; 
+}
+.men-page 
+{ 
+  overflow-x: hidden; 
+}
+
+/* Grid global */
+.men-page .grid 
+{ 
+  grid-template-columns: repeat(4, 1fr); 
+}
+
+@media (max-width: 1024px) {
+  .men-page .grid 
+  { 
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}
+
+@media (max-width: 600px) {
+  .men-page .grid 
+  { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+/* Mobile sort hide */
+@media (max-width: 768px) {
+  .desktop-sort-only 
+  { 
+    display: none; 
+  }
+}
+
+/* Desktop sort show */
+@media (min-width: 1001px) {
+  .desktop-sort-only 
+  { 
+    display: block; 
+  }
+} 

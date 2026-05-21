@@ -1,0 +1,496 @@
+// ================= NAVBAR =================
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 35px;
+  background: linear-gradient(90deg, #14325b, #16786f);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+// ================= LOGO =================
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+   min-width: 0;  
+  flex-shrink: 1; 
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 1px;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-subtitle {
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 2px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+// ================= LINKS =================
+.links {
+  display: flex;
+  gap: 20px;
+  font-weight: 500;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.links span {
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+.links span:hover {
+  color: #d8f3f1;
+}
+
+.links span.active {
+  color: #18dbce;
+  font-weight: 700;
+  position: relative;
+}
+
+.links span.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: #d8f3f1;
+  border-radius: 10px;
+}
+
+// ================= ICONS =================
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-box {
+  position: relative;
+  cursor: pointer;
+}
+
+.icon {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+  color: #d8f3f1;
+}
+
+.heart-icon {
+  color: white;
+}
+
+.count-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #ff4d4f;
+  color: white;
+  font-size: 11px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+}
+
+// ================= HAMBURGER =================
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1100;
+  min-width: 28px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 3px;
+  background: white;
+  border-radius: 10px;
+  display: block;
+}
+
+// ================= MOBILE OVERLAY =================
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1098;
+}
+
+// ================= MOBILE SIDEBAR =================
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 250px;
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+  z-index: 1099;
+  transition: left 0.3s ease;
+  padding: 20px 18px;
+}
+
+.mobile-sidebar.open {
+  left: 0;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.menu-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #14325b;
+}
+
+.close-btn {
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #14325b;
+}
+
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mobile-links span {
+  font-size: 16px;
+  font-weight: 600;
+  color: #14325b;
+  cursor: pointer;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f1f1;
+  transition: 0.3s;
+}
+
+.mobile-links span:hover {
+  color: #16786f;
+  padding-left: 6px;
+}
+
+// ================= NAVBAR SEARCH BOX =================
+.nav-search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  width: 200px;
+  height: 34px;
+  flex-shrink: 1;
+}
+
+.nav-search-icon {
+  font-size: 18px;
+  color: #777;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.nav-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+}
+
+// ================= MISC =================
+.view-all-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.view-all-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.no-search-result {
+  text-align: center;
+  padding: 30px 10px 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+}
+
+// ================= RESPONSIVE =================
+
+// Large Desktop (1280px - 1440px)
+@media (max-width: 1280px) {
+  .navbar {
+    padding: 14px 24px;
+    gap: 12px;
+  }
+
+  .logo-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-title {
+    font-size: 20px;
+  }
+
+  .brand-subtitle {
+    font-size: 7.5px;
+  }
+
+  .links {
+    gap: 14px;
+    font-size: 13.5px;
+  }
+
+  .nav-search-box {
+    width: 170px;
+  }
+
+  .icons {
+    gap: 10px;
+  }
+}
+
+// Tablet (768px - 1100px)
+@media (max-width: 1100px) {
+  .navbar {
+    padding: 12px 20px;
+    gap: 10px;
+  }
+
+  .logo-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+
+  .brand-subtitle {
+    font-size: 7px;
+  }
+
+  .links {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .nav-search-box {
+    width: 140px;
+    padding: 5px 8px;
+  }
+
+  .nav-search-input {
+    font-size: 12px;
+  }
+
+  .nav-search-icon {
+    font-size: 15px;
+  }
+
+  .icons {
+    gap: 10px;
+  }
+}
+
+// Mobile (≤ 768px) — Grid layout: hamburger | logo | icons
+@media (max-width: 768px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .hamburger {
+    display: flex;
+    justify-self: start;
+  }
+
+  .logo {
+    justify-self: center;
+    gap: 8px;
+  }
+
+  .logo-img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+
+  .brand-subtitle {
+    font-size: 6.5px;
+    letter-spacing: 0.4px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .icons {
+    justify-self: end;
+    gap: 10px;
+  }
+
+  // Search box inside icons area — compact
+  .nav-search-box {
+    width: 110px;
+    max-width: 110px;
+    padding: 5px 8px;
+    height: 30px;
+  }
+
+  .nav-search-input {
+    font-size: 11.5px;
+  }
+
+  .nav-search-icon {
+    font-size: 14px;
+    margin-right: 5px;
+  }
+
+  .menu-title {
+    font-size: 20px;
+  }
+
+  .mobile-links span {
+    font-size: 15px;
+  }
+}
+
+/* Small Mobile*/
+
+@media (max-width: 480px) {
+  .navbar {
+    grid-template-columns: 26px 1fr auto;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .logo-img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-title {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-subtitle {
+    font-size: 5.5px;
+    white-space: nowrap;
+  }
+
+  .icons {
+    gap: 8px;
+  }
+
+  // Very compact search on small phones
+  .nav-search-box {
+    width: 85px;
+    max-width: 85px;
+    padding: 4px 7px;
+    height: 28px;
+  }
+
+  .nav-search-input {
+    font-size: 11px;
+  }
+
+  .nav-search-icon {
+    font-size: 13px;
+    margin-right: 4px;
+  }
+
+  .menu-title {
+    font-size: 18px;
+  }
+
+  .mobile-links span {
+    font-size: 14px;
+  }
+
+  .view-all-btn {
+    padding: 10px 22px;
+    font-size: 14px;
+  }
+}
